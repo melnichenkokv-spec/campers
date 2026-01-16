@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Мой первый сайт</title>
+    <title>Camper Rent</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
         body {
@@ -11,39 +11,82 @@
             background: #f4f6f8;
             color: #333;
         }
-
         header {
-            background: #0a2540;
+            background: #1e293b;
             color: white;
             padding: 20px;
-            text-align: center;
         }
-
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            margin: auto;
+        }
+        select {
+            padding: 6px;
+            border-radius: 4px;
+        }
         main {
-            max-width: 800px;
+            max-width: 1100px;
             margin: 40px auto;
             padding: 20px;
             background: white;
-            border-radius: 8px;
+            border-radius: 10px;
         }
-
+        .hero {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .campers {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+        .card img {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        .card h3 {
+            margin-top: 0;
+        }
         button {
-            background: #0070f3;
+            background: #2563eb;
             color: white;
             border: none;
-            padding: 12px 20px;
+            padding: 10px 16px;
             border-radius: 6px;
             cursor: pointer;
-            font-size: 16px;
         }
-
         button:hover {
-            background: #0059c1;
+            background: #1d4ed8;
         }
-
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 400px;
+            margin: 20px auto;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #f9fafb;
+        }
+        input, select {
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
         footer {
             text-align: center;
-            margin-top: 40px;
+            padding: 20px;
             color: #777;
         }
     </style>
@@ -51,24 +94,185 @@
 <body>
 
 <header>
-    <h1>Привет 👋</h1>
-    <p>Это мой первый сайт на GitHub</p>
+    <div class="top">
+        <h2 id="site-title">Аренда автодомов</h2>
+        <select onchange="changeLanguage(this.value)">
+            <option value="ru">Русский</option>
+            <option value="en">English</option>
+            <option value="es">Español</option>
+        </select>
+    </div>
 </header>
 
 <main>
-    <h2>О сайте</h2>
-    <p>
-        Этот сайт создан с помощью HTML и выложен на GitHub.
-    </p>
+    <div class="hero">
+        <h1 id="hero-title">Путешествуй свободно</h1>
+        <p id="hero-text">Современные автодома для комфортных путешествий по Европе.</p>
+        <p id="address-text"><strong>Адрес:</strong> Orihuela Costa, Calle Rosa 108</p>
+    </div>
 
-    <button onclick="alert('Сайт работает!')">
-        Нажми меня
-    </button>
+    <h2 id="fleet-title">Наш автопарк</h2>
+
+    <div class="campers">
+        <div class="card">
+            <img src="https://i.imgur.com/4AiXzf8.jpg" alt="Compact Camper">
+            <h3 id="camper1-title">Автодом Compact</h3>
+            <p id="camper1-text">Идеален для пары. Экономичный и манёвренный. Цена: 100 € / сутки</p>
+            <button id="camper1-btn">Забронировать</button>
+        </div>
+
+        <div class="card">
+            <img src="https://i.imgur.com/1g7KcT7.jpg" alt="Family Camper">
+            <h3 id="camper2-title">Автодом Family</h3>
+            <p id="camper2-text">Для семьи до 5 человек. Максимальный комфорт. Цена: 120 € / сутки</p>
+            <button id="camper2-btn">Забронировать</button>
+        </div>
+
+        <div class="card">
+            <img src="https://i.imgur.com/Z9oQb5S.jpg" alt="Premium Camper">
+            <h3 id="camper3-title">Автодом Premium</h3>
+            <p id="camper3-text">Премиум-класс для длительных путешествий. Цена: 150 € / сутки</p>
+            <button id="camper3-btn">Забронировать</button>
+        </div>
+    </div>
+
+    <h2 id="booking-title">Бронирование</h2>
+    <form id="booking-form" onsubmit="return submitForm()">
+        <label id="form-name-label">Имя</label>
+        <input type="text" id="name" required>
+
+        <label id="form-email-label">Email</label>
+        <input type="email" id="email" required>
+
+        <label id="form-camper-label">Выберите автодом</label>
+        <select id="camper-select" required>
+            <option value="compact">Автодом Compact</option>
+            <option value="family">Автодом Family</option>
+            <option value="premium">Автодом Premium</option>
+        </select>
+
+        <label id="form-start-label">Дата начала</label>
+        <input type="date" id="start-date" required>
+
+        <label id="form-end-label">Дата окончания</label>
+        <input type="date" id="end-date" required>
+
+        <button type="submit" id="form-submit-btn">Забронировать</button>
+    </form>
 </main>
 
 <footer>
-    © 2026 Мой первый сайт
+    <p id="footer-text">© 2026 Аренда автодомов. Все права защищены.</p>
 </footer>
+
+<script>
+const translations = {
+    ru: {
+        siteTitle: "Аренда автодомов",
+        heroTitle: "Путешествуй свободно",
+        heroText: "Современные автодома для комфортных путешествий по Европе.",
+        addressText: "Адрес: Orihuela Costa, Calle Rosa 108",
+        fleetTitle: "Наш автопарк",
+        camper1Title: "Автодом Compact",
+        camper1Text: "Идеален для пары. Экономичный и манёвренный. Цена: 100 € / сутки",
+        camper2Title: "Автодом Family",
+        camper2Text: "Для семьи до 5 человек. Максимальный комфорт. Цена: 120 € / сутки",
+        camper3Title: "Автодом Premium",
+        camper3Text: "Премиум-класс для длительных путешествий. Цена: 150 € / сутки",
+        book: "Забронировать",
+        bookingTitle: "Бронирование",
+        formName: "Имя",
+        formEmail: "Email",
+        formCamper: "Выберите автодом",
+        formStart: "Дата начала",
+        formEnd: "Дата окончания",
+        formSubmit: "Забронировать",
+        footer: "© 2026 Аренда автодомов. Все права защищены."
+    },
+    en: {
+        siteTitle: "Camper Van Rental",
+        heroTitle: "Travel with Freedom",
+        heroText: "Modern camper vans for comfortable travel across Europe.",
+        addressText: "Address: Orihuela Costa, Calle Rosa 108",
+        fleetTitle: "Our Fleet",
+        camper1Title: "Compact Camper",
+        camper1Text: "Perfect for couples. Easy to drive and economical. Price: 100 € / day",
+        camper2Title: "Family Camper",
+        camper2Text: "Ideal for families up to 5 people. Price: 120 € / day",
+        camper3Title: "Premium Camper",
+        camper3Text: "Premium class for long journeys. Price: 150 € / day",
+        book: "Book now",
+        bookingTitle: "Booking",
+        formName: "Name",
+        formEmail: "Email",
+        formCamper: "Choose Camper",
+        formStart: "Start Date",
+        formEnd: "End Date",
+        formSubmit: "Book now",
+        footer: "© 2026 Camper Rental. All rights reserved."
+    },
+    es: {
+        siteTitle: "Alquiler de Autocaravanas",
+        heroTitle: "Viaja con libertad",
+        heroText: "Autocaravanas modernas para viajar cómodamente por Europa.",
+        addressText: "Dirección: Orihuela Costa, Calle Rosa 108",
+        fleetTitle: "Nuestra flota",
+        camper1Title: "Autocaravana Compacta",
+        camper1Text: "Ideal para parejas. Económica y fácil de conducir. Precio: 100 € / día",
+        camper2Title: "Autocaravana Familiar",
+        camper2Text: "Perfecta para familias de hasta 5 personas. Precio: 120 € / día",
+        camper3Title: "Autocaravana Premium",
+        camper3Text: "Clase premium para viajes largos. Precio: 150 € / día",
+        book: "Reservar",
+        bookingTitle: "Reservas",
+        formName: "Nombre",
+        formEmail: "Email",
+        formCamper: "Elige Autocaravana",
+        formStart: "Fecha inicio",
+        formEnd: "Fecha fin",
+        formSubmit: "Reservar",
+        footer: "© 2026 Alquiler de Autocaravanas. Todos los derechos reservados."
+    }
+};
+
+function changeLanguage(lang) {
+    const t = translations[lang];
+    document.documentElement.lang = lang;
+
+    document.getElementById("site-title").innerText = t.siteTitle;
+    document.getElementById("hero-title").innerText = t.heroTitle;
+    document.getElementById("hero-text").innerText = t.heroText;
+    document.getElementById("address-text").innerText = t.addressText;
+    document.getElementById("fleet-title").innerText = t.fleetTitle;
+
+    document.getElementById("camper1-title").innerText = t.camper1Title;
+    document.getElementById("camper1-text").innerText = t.camper1Text;
+    document.getElementById("camper2-title").innerText = t.camper2Title;
+    document.getElementById("camper2-text").innerText = t.camper2Text;
+    document.getElementById("camper3-title").innerText = t.camper3Title;
+    document.getElementById("camper3-text").innerText = t.camper3Text;
+
+    document.getElementById("camper1-btn").innerText = t.book;
+    document.getElementById("camper2-btn").innerText = t.book;
+    document.getElementById("camper3-btn").innerText = t.book;
+
+    document.getElementById("booking-title").innerText = t.bookingTitle;
+    document.getElementById("form-name-label").innerText = t.formName;
+    document.getElementById("form-email-label").innerText = t.formEmail;
+    document.getElementById("form-camper-label").innerText = t.formCamper;
+    document.getElementById("form-start-label").innerText = t.formStart;
+    document.getElementById("form-end-label").innerText = t.formEnd;
+    document.getElementById("form-submit-btn").innerText = t.formSubmit;
+
+    document.getElementById("footer-text").innerText = t.footer;
+}
+
+function submitForm() {
+    alert("Спасибо! Ваша бронь отправлена.");
+    document.getElementById("booking-form").reset();
+    return false;
+}
+</script>
 
 </body>
 </html>
